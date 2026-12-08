@@ -1,1 +1,1 @@
-wikibaseintegrator~=0.14.2
+wikibaseintegrator~=0.15.0

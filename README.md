@@ -13,7 +13,7 @@ https://www.insee.fr/fr/statistiques?taille=100&debut=0&theme=1&categorie=5
 
 ## Utilisation
 
-Nécessite Python 3.11 ou plus récent (WikibaseIntegrator 0.14).
+Nécessite Python 3.11.5 ou plus récent (WikibaseIntegrator 0.15).
 
 ```
 python -m venv .venv

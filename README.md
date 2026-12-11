@@ -11,6 +11,14 @@ https://www.insee.fr/fr/statistiques?taille=100&debut=0&theme=1&categorie=5
 * Population 2016 : https://www.insee.fr/fr/statistiques/3677785
 * Population 2015 : https://www.insee.fr/fr/statistiques/3545833
 
+## Nouvelle année
+
+Les populations légales d'une nouvelle année paraissent en décembre (celles de 2023 le 18/12/2025) dans la liste des
+[chiffres détaillés](https://www.insee.fr/fr/statistiques?taille=100&debut=0&theme=1&categorie=5), sous le titre
+« Téléchargement du fichier d'ensemble des populations en <année> ». Sur cette page, télécharger le fichier csv de
+« France hors Mayotte » (`ensemble.zip`), extraire ses fichiers dans `annees/<année>/`, puis ajouter le lien de la page
+à la liste ci-dessus.
+
 ## Utilisation
 
 Nécessite Python 3.11.5 ou plus récent (WikibaseIntegrator 0.15).

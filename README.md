@@ -1,6 +1,7 @@
 Chiffres détaillés données démographique :
 https://www.insee.fr/fr/statistiques?taille=100&debut=0&theme=1&categorie=5
 
+* Population 2025 : https://www.insee.fr/fr/statistiques/9178186
 * Population 2023 : https://www.insee.fr/fr/statistiques/8680726
 * Population 2022 : https://www.insee.fr/fr/statistiques/8290591
 * Population 2021 : https://www.insee.fr/fr/statistiques/7739582
@@ -13,11 +14,19 @@ https://www.insee.fr/fr/statistiques?taille=100&debut=0&theme=1&categorie=5
 
 ## Nouvelle année
 
-Les populations légales d'une nouvelle année paraissent en décembre (celles de 2023 le 18/12/2025) dans la liste des
+Les populations de référence (anciennement populations légales) d'une année paraissent en décembre de l'année
+suivante (celles de 2025 le 17/12/2026), dans les limites des communes au 1er janvier de l'année suivante. Jusqu'à 2023,
+c'était deux ans après (celles de 2023 le 18/12/2025, dans les limites au 1er janvier 2025) : il n'y a pas de
+populations 2024.
+
+Elles se trouvent dans la liste des
 [chiffres détaillés](https://www.insee.fr/fr/statistiques?taille=100&debut=0&theme=1&categorie=5), sous le titre
 « Téléchargement du fichier d'ensemble des populations en <année> ». Sur cette page, télécharger le fichier csv de
 « France hors Mayotte » (`ensemble.zip`), extraire ses fichiers dans `annees/<année>/`, puis ajouter le lien de la page
 à la liste ci-dessus.
+
+Créer ensuite `annees/<année>/config.py` avec `stated_in`, l'élément Wikidata de la publication « Populations de
+référence <année> » (Q137545422 pour 2023), cité en source de chaque population.
 
 ## Utilisation
 

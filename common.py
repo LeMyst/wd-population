@@ -52,9 +52,10 @@ year = str(config.year)
 point_in_time = f'+{year}-01-01T00:00:00Z'
 census_date = datetime(int(year), 1, 1)
 
-# The legal populations of a census are computed on the geography of the 1st January two years later: the population of
-# a code goes to the item holding it on this date, a commune created on this date included
-geographic_date = datetime(int(year) + 2, 1, 1)
+# The populations of a census are computed on the geography of the 1st January of the next year (two years later until
+# 2023: INSEE moved the populations a year forward, so there are none of 2024): the population of a code goes to the
+# item holding it on this date, a commune created on this date included
+geographic_date = datetime(int(year) + (1 if int(year) >= 2025 else 2), 1, 1)
 
 # Load year specific config
 stated_in = runpy.run_path(f'annees/{year}/config.py')['stated_in']
@@ -66,7 +67,7 @@ qualifiers = [
 
 references = [
     [
-        Item(value=stated_in, prop_nr='P248')  # stated in: Populations légales of the year
+        Item(value=stated_in, prop_nr='P248')  # stated in: Populations de référence of the year
     ]
 ]
 

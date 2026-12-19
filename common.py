@@ -29,13 +29,15 @@ import config
 wbi_config['USER_AGENT'] = 'WikibaseIntegrator/1.0 Update French Population'
 
 # A run lasts hours: wait out a short outage of Wikidata or of the query service instead of stopping. The failed
-# requests (connection errors, HTTP 5xx) are tried 10 times, waiting 1, 2, 4... seconds, 4 to 8 minutes in all, instead
-# of 5 times (15 seconds) by default since WikibaseIntegrator 0.14.
+# requests (connection errors, HTTP 5xx) are tried 10 times, waiting 1, 2, 4... seconds up to 60, about 4 minutes in all,
+# instead of 5 times (15 seconds) by default since WikibaseIntegrator 0.14.
 wbi_config['BACKOFF_MAX_TRIES'] = 10
 
-# Wait for Wikidata as long as it asks the bots to slow down (maxlag, rate limiting, read-only mode): by default since
-# WikibaseIntegrator 0.14, a read stops the run after 20 tries, about 16 minutes of maxlag. The failures (connection
-# errors, HTTP 5xx) stay limited by BACKOFF_MAX_TRIES.
+# Wait for Wikidata as long as it asks the bots to slow down. Since WikibaseIntegrator 0.16, a request refused for
+# maxlag tries again every 5 seconds (30 for a read) as long as the lag lasts, hours at times on Wikidata, without
+# counting in max_retries. Rate limiting and read-only mode still count: wait up to 1000 tries of about 60 seconds,
+# instead of 20 (about 20 minutes) by default. The failures (connection errors, HTTP 5xx) stay limited by
+# BACKOFF_MAX_TRIES.
 MAX_RETRIES = 1000
 
 # Load the statements of the whole country in one query
@@ -554,7 +556,7 @@ class Bot:
             return
 
         item.write(summary=self.editgroup.summary(summary), limit_claims=['P1082'], fields_to_update=EntityField.CLAIMS, baserevid=item.lastrevid,
-                   max_retries=MAX_RETRIES, retry_after=300)
+                   max_retries=MAX_RETRIES)
         self.edits += 1
 
         if self.check_constraints:

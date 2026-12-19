@@ -63,3 +63,17 @@ Options disponibles sur tous les scripts :
 
 Les modifications d'une exécution sont regroupées dans un lot [EditGroups](https://editgroups.toolforge.org/), dont le
 lien est affiché au démarrage, pour pouvoir les vérifier ou les annuler en une fois.
+
+## Vérification
+
+`check_run.py` relit sur Wikidata les éléments modifiés par les lots EditGroups d'un script, en donnant tous les lots
+d'un script exécuté plusieurs fois :
+
+```
+.venv\Scripts\python check_run.py communes 884a12c985db 49501588af7d
+```
+
+Chaque élément doit avoir une seule population à la date du recensement, sourcée par les Populations de référence de
+l'année, égale à celle du CSV pour son code INSEE, au rang préféré avec la raison « valeur la plus récente », et aucune
+autre population au rang préféré. Les éléments déjà à jour ne font pas partie des lots. `paris_lyon_marseille.py` n'est
+pas pris en charge (trois éléments).

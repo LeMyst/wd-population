@@ -30,7 +30,7 @@ référence <année> » (Q137545422 pour 2023), cité en source de chaque popula
 
 ## Utilisation
 
-Nécessite Python 3.11.5 ou plus récent (WikibaseIntegrator 0.15).
+Nécessite Python 3.11.5 ou plus récent (WikibaseIntegrator 0.16).
 
 ```
 python -m venv .venv
